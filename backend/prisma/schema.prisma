@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id        Int     @id @default(autoincrement())
+  email     String  @unique
+  name      String?
+  isArtist  Boolean @default(false)
+  createdAt DateTime @default(now())
+  tracks    Track[]
+}
+model Track {
+  id         Int     @id @default(autoincrement())
+  title      String
+  slug       String  @unique
+  audioKey   String
+  coverKey   String?
+  artist     User    @relation(fields: [artistId], references: [id])
+  artistId   Int
+  plays      Int     @default(0)
+  likes      Int     @default(0)
+  createdAt  DateTime @default(now())
+}

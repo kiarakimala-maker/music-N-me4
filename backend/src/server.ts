@@ -1,0 +1,13 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import tracksRouter from './routes/tracks';
+import streamsRouter from './routes/streams';
+dotenv.config();
+const app = express();
+app.use(cors({ origin: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000' }));
+app.use(express.json());
+app.use('/api/tracks', tracksRouter);
+app.use('/api/streams', streamsRouter);
+const port = process.env.PORT_API || 4000;
+app.listen(port, () => console.log(`API listening on ${port}`));
